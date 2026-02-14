@@ -1,0 +1,1467 @@
+2026-02-14 12:03:18 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 11120 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:03:18 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:03:18 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:03:18 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:03:19 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:03:19 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 75 ms. Found 1 JPA repository interface.
+2026-02-14 12:03:20 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:03:21 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:03:21 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:03:21 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:03:21 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:03:21 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 2615 ms
+2026-02-14 12:03:21 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:03:21 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:03:22 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:03:22 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:03:23 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@961c5fa
+2026-02-14 12:03:23 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:03:23 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:03:24 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:03:24 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       add column age integer
+2026-02-14 12:03:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       add column created_at datetime(6) not null
+2026-02-14 12:03:25 | WARN  | reqId= | user= | o.h.t.s.i.ExceptionHandlerLoggedImpl | GenerationTarget encountered exception accepting command : Error executing DDL "
+    alter table users 
+       add column created_at datetime(6) not null" via JDBC [Data truncation: Incorrect datetime value: '0000-00-00 00:00:00' for column 'created_at' at row 1]
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    alter table users 
+       add column created_at datetime(6) not null" via JDBC [Data truncation: Incorrect datetime value: '0000-00-00 00:00:00' for column 'created_at' at row 1]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:81)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:566)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:506)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.migrateTable(AbstractSchemaMigrator.java:324)
+	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:84)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:220)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:96)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:269)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323)
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:437)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1456)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:433)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:416)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:409)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:976)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:620)
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at com.example.crud.usermanagement.SpringDataJpaApplication.main(SpringDataJpaApplication.java:10)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52)
+Caused by: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Incorrect datetime value: '0000-00-00 00:00:00' for column 'created_at' at row 1
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:96)
+	at com.mysql.cj.jdbc.StatementImpl.executeInternal(StatementImpl.java:837)
+	at com.mysql.cj.jdbc.StatementImpl.execute(StatementImpl.java:685)
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java)
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:76)
+	... 41 common frames omitted
+2026-02-14 12:03:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       modify column password varchar(255) not null
+2026-02-14 12:03:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       add column updated_at datetime(6)
+2026-02-14 12:03:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       add column username varchar(50) not null
+2026-02-14 12:03:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       drop index UKr43af9ap4edm43mmtq01oddj6
+2026-02-14 12:03:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       add constraint UKr43af9ap4edm43mmtq01oddj6 unique (username)
+2026-02-14 12:03:25 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:03:25 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:03:26 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:03:26 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:03:26 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:03:26 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 2937d1f0-1373-4f76-8e5c-a4eb84f92777
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:03:26 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:03:26 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:03:26 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:03:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 9.325 seconds (process running for 10.102)
+2026-02-14 12:06:37 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 12:06:37 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 12:06:37 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 8 ms
+2026-02-14 12:15:01 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:15:01 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:15:01 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:15:01 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:15:01 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:16:59 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 2044 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:16:59 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:16:59 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:16:59 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:16:59 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:16:59 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 32 ms. Found 1 JPA repository interface.
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1120 ms
+2026-02-14 12:17:00 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:17:00 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:17:00 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:17:00 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:17:01 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@768c4a81
+2026-02-14 12:17:01 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:17:01 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:17:01 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:17:01 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    alter table users 
+       add column created_at datetime(6) not null
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:17:02 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:17:02 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: e1fa2b38-7c87-460b-a776-6bb590cebef5
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:17:02 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:17:02 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 4.122 seconds (process running for 4.577)
+2026-02-14 12:17:51 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 12:17:51 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 12:17:51 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 0 ms
+2026-02-14 12:22:02 | WARN  | reqId= | user= | o.s.s.c.bcrypt.BCryptPasswordEncoder | Encoded password does not look like BCrypt
+2026-02-14 12:22:51 | WARN  | reqId= | user= | o.s.s.c.bcrypt.BCryptPasswordEncoder | Encoded password does not look like BCrypt
+2026-02-14 12:22:54 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:22:54 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:22:54 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:22:54 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:22:54 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:22:56 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 8644 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:22:56 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:22:56 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:22:56 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 32 ms. Found 1 JPA repository interface.
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:22:57 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1057 ms
+2026-02-14 12:22:58 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:22:58 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:22:58 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:22:58 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:22:58 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5c572782
+2026-02-14 12:22:58 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:22:58 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:22:59 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:22:59 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:22:59 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:22:59 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:22:59 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:22:59 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:22:59 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: a82f06cb-b68b-4bad-91f0-3c1390659211
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:22:59 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:23:00 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:23:00 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:23:00 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 3.639 seconds (process running for 4.114)
+2026-02-14 12:23:55 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 12:23:55 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 12:23:55 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 16 ms
+2026-02-14 12:23:55 | WARN  | reqId= | user= | o.s.s.c.bcrypt.BCryptPasswordEncoder | Encoded password does not look like BCrypt
+2026-02-14 12:27:23 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:27:23 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:27:23 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:27:23 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:27:23 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:27:27 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 18372 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:27:27 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:27:27 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:27:27 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 35 ms. Found 1 JPA repository interface.
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:27:28 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1007 ms
+2026-02-14 12:27:29 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:27:29 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:27:29 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:27:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:27:29 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@a559113
+2026-02-14 12:27:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:27:29 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:27:30 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:27:30 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:27:30 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:27:30 | WARN  | reqId= | user= | o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\controller\UserController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userServiceImpl' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\service\impl\UserServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userMapper' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\mapper\UserMapper.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.springframework.security.crypto.password.PasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-02-14 12:27:30 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:27:30 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:27:30 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:27:30 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Stopping service [Tomcat]
+2026-02-14 12:27:30 | INFO  | reqId= | user= | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-14 12:27:30 | ERROR | reqId= | user= | o.s.b.d.LoggingFailureAnalysisReporter | 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.example.crud.usermanagement.mapper.UserMapper required a bean of type 'org.springframework.security.crypto.password.PasswordEncoder' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.security.crypto.password.PasswordEncoder' in your configuration.
+
+2026-02-14 12:29:01 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 14156 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:29:01 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:29:01 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:29:01 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:29:02 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:29:02 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 37 ms. Found 1 JPA repository interface.
+2026-02-14 12:29:02 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:29:02 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:29:02 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:29:02 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:29:03 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:29:03 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1078 ms
+2026-02-14 12:29:03 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:29:03 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:29:03 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:29:03 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:29:03 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2d9a67b7
+2026-02-14 12:29:03 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:29:03 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:29:04 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:29:04 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:29:04 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:29:04 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:29:04 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:29:04 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:29:04 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 9308c126-6dda-4bce-8272-fa627682e35f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:29:04 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:29:05 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:29:05 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:29:05 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 3.616 seconds (process running for 4.086)
+2026-02-14 12:29:33 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 12:29:33 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 12:29:33 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 1 ms
+2026-02-14 12:32:26 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:32:26 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:32:26 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:32:26 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:32:26 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:32:28 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 19024 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:32:28 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:32:28 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:32:28 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:32:28 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:32:28 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 38 ms. Found 1 JPA repository interface.
+2026-02-14 12:32:28 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:32:29 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1048 ms
+2026-02-14 12:32:29 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:32:29 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:32:29 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:32:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:32:29 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2ac762ae
+2026-02-14 12:32:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:32:29 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:32:30 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:32:30 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:32:30 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:32:30 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:32:30 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:32:30 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:32:30 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: a08ab301-475e-4c3a-947f-474cc6c12ddd
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:32:30 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:32:31 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:32:31 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 3.525 seconds (process running for 3.959)
+2026-02-14 12:32:31 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:32:31 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:32:31 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:32:31 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:32:31 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:37:59 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 16940 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:37:59 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:37:59 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:37:59 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:37:59 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:37:59 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 35 ms. Found 1 JPA repository interface.
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1019 ms
+2026-02-14 12:38:00 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:38:00 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:38:00 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:38:00 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:38:01 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@49ac7139
+2026-02-14 12:38:01 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:38:01 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:38:01 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:38:01 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:38:01 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:38:01 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:38:01 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:38:01 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:38:02 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 4f8b6cd7-3dc9-45b0-a21f-23a66a800d02
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:38:02 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:38:02 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:38:02 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:38:02 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 3.512 seconds (process running for 3.949)
+2026-02-14 12:38:18 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 12:38:18 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 12:38:18 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 1 ms
+2026-02-14 12:40:23 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:40:23 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:40:23 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:40:23 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:40:23 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:40:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 4312 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:40:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:40:26 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:40:26 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 30 ms. Found 1 JPA repository interface.
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:40:27 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1014 ms
+2026-02-14 12:40:28 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:40:28 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:40:28 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:40:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:40:28 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3a72b487
+2026-02-14 12:40:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:40:28 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:40:29 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:40:29 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:40:29 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:40:29 | WARN  | reqId= | user= | o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\controller\UserController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userServiceImpl' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\service\impl\UserServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userMapper' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\mapper\UserMapper.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.springframework.security.crypto.password.PasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-02-14 12:40:29 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:40:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:40:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:40:29 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Stopping service [Tomcat]
+2026-02-14 12:40:29 | INFO  | reqId= | user= | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-14 12:40:29 | ERROR | reqId= | user= | o.s.b.d.LoggingFailureAnalysisReporter | 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.example.crud.usermanagement.mapper.UserMapper required a bean of type 'org.springframework.security.crypto.password.PasswordEncoder' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.security.crypto.password.PasswordEncoder' in your configuration.
+
+2026-02-14 12:45:05 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 2600 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:45:05 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:45:05 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:45:05 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:45:05 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:45:05 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 30 ms. Found 1 JPA repository interface.
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1036 ms
+2026-02-14 12:45:06 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:45:06 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:45:06 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:45:06 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2d9a67b7
+2026-02-14 12:45:06 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:45:06 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:45:07 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:45:07 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:45:07 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:45:07 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:45:07 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 0547ad3f-4fa2-4143-8485-a2bd2cd99f58
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:45:07 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:45:07 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:45:07 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:45:08 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:45:08 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:45:08 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 3.537 seconds (process running for 3.965)
+2026-02-14 12:45:15 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 12:45:15 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 12:45:15 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 2 ms
+2026-02-14 12:45:15 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource login for request '/login'.]
+2026-02-14 12:45:15 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico for request '/favicon.ico'.]
+2026-02-14 12:45:19 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico for request '/favicon.ico'.]
+2026-02-14 12:45:42 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: siddhantr.hti@gmail.com
+2026-02-14 12:45:43 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 12:45:43 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 12:45:43 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.dao.DataIntegrityViolationException: not-null property references a null or transient value for entity com.example.crud.usermanagement.entity.User.name]
+2026-02-14 12:45:57 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 12:45:57 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 12:45:57 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 12:46:48 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 12:46:48 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 12:46:48 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 12:47:00 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching user with id: 1
+2026-02-14 12:47:00 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-02-14 12:47:00 | ERROR | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | User not found with id: 1
+2026-02-14 12:47:00 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [com.example.crud.usermanagement.exception.UserNotFoundException: User not found with id: 1]
+2026-02-14 12:47:37 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: siddhantr.hti@gmail.com
+2026-02-14 12:47:37 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 12:47:37 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 12:47:37 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.dao.DataIntegrityViolationException: not-null property references a null or transient value for entity com.example.crud.usermanagement.entity.User.name]
+2026-02-14 12:47:40 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 12:47:40 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 12:47:40 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 12:47:43 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: siddhantr.hti@gmail.com
+2026-02-14 12:47:43 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 12:47:43 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 12:47:43 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.dao.DataIntegrityViolationException: not-null property references a null or transient value for entity com.example.crud.usermanagement.entity.User.name]
+2026-02-14 12:47:50 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 12:47:50 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 12:47:50 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 12:47:53 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource .well-known/appspecific/com.chrome.devtools.json for request '/.well-known/appspecific/com.chrome.devtools.json'.]
+2026-02-14 12:48:13 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource .well-known/appspecific/com.chrome.devtools.json for request '/.well-known/appspecific/com.chrome.devtools.json'.]
+2026-02-14 12:48:37 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: siddhantr.hti@gmail.com
+2026-02-14 12:48:37 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 12:48:37 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 12:48:37 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.dao.DataIntegrityViolationException: not-null property references a null or transient value for entity com.example.crud.usermanagement.entity.User.name]
+2026-02-14 12:48:40 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 12:48:40 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 12:48:40 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 12:49:04 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 12:49:04 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 12:49:04 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:49:04 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 12:49:04 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 12:58:12 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 17232 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 12:58:12 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 12:58:12 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 12:58:12 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 12:58:13 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 12:58:13 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 62 ms. Found 1 JPA repository interface.
+2026-02-14 12:58:14 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 12:58:14 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:58:14 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 12:58:14 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 12:58:14 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 12:58:14 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1946 ms
+2026-02-14 12:58:14 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 12:58:14 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 12:58:15 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 12:58:15 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 12:58:15 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@21cdbaa7
+2026-02-14 12:58:15 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 12:58:15 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 12:58:16 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 12:58:16 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 12:58:17 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 12:58:17 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 12:58:17 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 193eef1f-a034-4114-81f0-1abce87247cf
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 12:58:17 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 12:58:17 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 12:58:17 | INFO  | reqId= | user= | o.s.v.b.OptionalValidatorFactoryBean | Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-02-14 12:58:17 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 12:58:17 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 12:58:17 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 6.495 seconds (process running for 7.464)
+2026-02-14 13:01:19 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:01:19 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:01:19 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:01:19 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:01:19 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:01:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 4672 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:01:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:01:26 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:01:26 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:01:27 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:01:27 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 43 ms. Found 1 JPA repository interface.
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1549 ms
+2026-02-14 13:01:28 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:01:28 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:01:28 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:01:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:01:29 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2d84927a
+2026-02-14 13:01:29 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:01:29 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:01:29 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:01:30 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:01:30 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:01:30 | WARN  | reqId= | user= | o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'userController' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\controller\UserController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'userServiceImpl' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\service\impl\UserServiceImpl.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userMapper' defined in file [E:\office\logger_implementation\target\classes\com\example\crud\usermanagement\mapper\UserMapper.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'org.springframework.security.crypto.password.PasswordEncoder' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-02-14 13:01:30 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:01:30 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:01:30 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:01:30 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Stopping service [Tomcat]
+2026-02-14 13:01:30 | INFO  | reqId= | user= | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-14 13:01:30 | ERROR | reqId= | user= | o.s.b.d.LoggingFailureAnalysisReporter | 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in com.example.crud.usermanagement.mapper.UserMapper required a bean of type 'org.springframework.security.crypto.password.PasswordEncoder' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'org.springframework.security.crypto.password.PasswordEncoder' in your configuration.
+
+2026-02-14 13:05:47 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 7356 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:05:47 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:05:47 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:05:47 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:05:47 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:05:48 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:05:48 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 43 ms. Found 1 JPA repository interface.
+2026-02-14 13:05:48 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:05:48 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:05:48 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:05:48 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:05:49 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:05:49 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1684 ms
+2026-02-14 13:05:49 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:05:49 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:05:49 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:05:49 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:05:49 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7e0aece5
+2026-02-14 13:05:49 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:05:50 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:05:50 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:05:50 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:05:51 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:05:51 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:05:51 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: d4689e0b-82ab-4eca-9c5c-6c8724ad30b4
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 13:05:51 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 13:05:51 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:05:51 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:05:51 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 13:05:51 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 5.338 seconds (process running for 6.195)
+2026-02-14 13:08:42 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 13:08:42 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 13:08:42 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 2 ms
+2026-02-14 13:08:43 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 13:08:43 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 13:08:43 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 13:08:50 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.crud.usermanagement.dto.UserDTO> com.example.crud.usermanagement.controller.UserController.createUser(com.example.crud.usermanagement.dto.UserDTO) with 2 errors: [Field error in object 'userDTO' on field 'email': rejected value [null]; codes [NotBlank.userDTO.email,NotBlank.email,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDTO.email,email]; arguments []; default message [email]]; default message [Email is required]] [Field error in object 'userDTO' on field 'username': rejected value [null]; codes [NotBlank.userDTO.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDTO.username,username]; arguments []; default message [username]]; default message [Username is required]] ]
+2026-02-14 13:11:55 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.crud.usermanagement.dto.UserDTO> com.example.crud.usermanagement.controller.UserController.createUser(com.example.crud.usermanagement.dto.UserDTO) with 2 errors: [Field error in object 'userDTO' on field 'email': rejected value [null]; codes [NotBlank.userDTO.email,NotBlank.email,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDTO.email,email]; arguments []; default message [email]]; default message [Email is required]] [Field error in object 'userDTO' on field 'username': rejected value [null]; codes [NotBlank.userDTO.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDTO.username,username]; arguments []; default message [username]]; default message [Username is required]] ]
+2026-02-14 13:19:21 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 13:19:21 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 13:19:21 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 13:22:28 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:22:28 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:22:28 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:22:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:22:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:22:32 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 6080 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:22:32 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:22:32 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:22:32 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:22:33 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:22:34 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:22:34 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 58 ms. Found 1 JPA repository interface.
+2026-02-14 13:22:35 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:22:35 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:22:35 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:22:35 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:22:35 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:22:35 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 2385 ms
+2026-02-14 13:22:35 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:22:35 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:22:36 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:22:36 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:22:36 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7e0aece5
+2026-02-14 13:22:36 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:22:36 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:22:38 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:22:38 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:22:38 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:22:38 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:22:38 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: f22cc079-67f4-4cd0-abc4-1bb1b011b163
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 13:22:38 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 13:22:38 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:22:39 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:22:39 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 13:22:39 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 7.576 seconds (process running for 8.683)
+2026-02-14 13:23:08 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:23:08 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:23:08 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:23:08 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:23:08 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:24:43 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 16248 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:24:43 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:24:43 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:24:43 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:24:44 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:24:44 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:24:44 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 47 ms. Found 1 JPA repository interface.
+2026-02-14 13:24:45 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:24:45 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:24:45 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:24:45 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:24:45 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:24:45 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1972 ms
+2026-02-14 13:24:45 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:24:45 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:24:46 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:24:46 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:24:46 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@66494837
+2026-02-14 13:24:46 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:24:46 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:24:47 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:24:47 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:24:47 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:24:48 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:24:48 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 7711f8db-9987-416b-87d2-17b8ccebfcaf
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 13:24:48 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 13:24:48 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:24:48 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:24:48 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 13:24:48 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 5.832 seconds (process running for 6.639)
+2026-02-14 13:25:09 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:25:09 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:25:09 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:25:09 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:25:09 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:25:14 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 1876 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:25:14 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:25:14 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:25:14 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:25:15 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:25:15 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:25:15 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 48 ms. Found 1 JPA repository interface.
+2026-02-14 13:25:16 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:25:16 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:25:16 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:25:16 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:25:16 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:25:16 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1815 ms
+2026-02-14 13:25:16 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:25:16 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:25:17 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:25:17 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:25:17 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6b81aacb
+2026-02-14 13:25:17 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:25:17 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:25:18 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:25:18 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:25:18 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:25:19 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:25:19 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:25:19 | WARN  | reqId= | user= | o.s.b.s.a.UserDetailsServiceAutoConfiguration | 
+
+Using generated security password: 03c636c5-bbbb-41d3-8d07-72aeed12889b
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-14 13:25:19 | INFO  | reqId= | user= | o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer | Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-14 13:25:19 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:25:19 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 13:25:19 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 5.83 seconds (process running for 6.594)
+2026-02-14 13:29:33 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:29:33 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:29:33 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:29:33 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:29:33 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:30:46 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 19360 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:30:46 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:30:46 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:30:46 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:30:46 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:30:47 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:30:47 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 79 ms. Found 1 JPA repository interface.
+2026-02-14 13:30:48 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:30:48 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:30:48 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:30:48 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:30:48 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:30:48 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 2643 ms
+2026-02-14 13:30:49 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:30:49 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:30:49 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 560 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:30:49 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:30:49 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:30:49 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:30:49 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:30:50 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:30:50 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:30:50 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:30:50 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5670b33a
+2026-02-14 13:30:50 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:30:51 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 71 ms. Found 1 JPA repository interface.
+2026-02-14 13:30:51 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:30:51 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8990 (http)
+2026-02-14 13:30:51 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:30:51 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:30:51 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:30:52 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:30:52 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 2535 ms
+2026-02-14 13:30:52 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:30:52 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:30:52 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:30:52 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:30:52 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:30:53 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:30:53 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:30:53 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:30:53 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:30:53 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:30:53 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8990 (http) with context path '/'
+2026-02-14 13:30:53 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 8.624 seconds (process running for 9.498)
+2026-02-14 13:30:53 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@668d5354
+2026-02-14 13:30:53 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:30:53 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:30:54 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:30:54 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:30:55 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:30:55 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:30:55 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:30:55 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8990"]
+2026-02-14 13:30:55 | WARN  | reqId= | user= | o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-02-14 13:30:55 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:30:55 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:30:55 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:30:55 | INFO  | reqId= | user= | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-14 13:30:55 | ERROR | reqId= | user= | o.s.b.d.LoggingFailureAnalysisReporter | 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8990 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8990 or configure this application to listen on another port.
+
+2026-02-14 13:31:17 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:31:17 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:31:17 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:31:17 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:31:17 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:31:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 20228 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:31:26 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:31:26 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:31:26 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:31:26 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 53 ms. Found 1 JPA repository interface.
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8888 (http)
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8888"]
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:31:27 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 1727 ms
+2026-02-14 13:31:27 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:31:28 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:31:28 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:31:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:31:28 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5670b33a
+2026-02-14 13:31:28 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:31:28 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:31:29 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:31:29 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:31:29 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:31:30 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:31:30 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:31:30 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8888"]
+2026-02-14 13:31:30 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8888 (http) with context path '/'
+2026-02-14 13:31:30 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 5.576 seconds (process running for 6.433)
+2026-02-14 13:31:45 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 13:31:45 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 13:31:45 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 3 ms
+2026-02-14 13:31:46 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 13:31:46 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 13:31:46 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 13:32:21 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 13:32:21 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 13:32:21 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 0 users
+2026-02-14 13:32:28 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.crud.usermanagement.dto.UserDTO> com.example.crud.usermanagement.controller.UserController.createUser(com.example.crud.usermanagement.dto.UserDTO): [Field error in object 'userDTO' on field 'username': rejected value [null]; codes [NotBlank.userDTO.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDTO.username,username]; arguments []; default message [username]]; default message [Username is required]] ]
+2026-02-14 13:33:11 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.crud.usermanagement.dto.UserDTO> com.example.crud.usermanagement.controller.UserController.createUser(com.example.crud.usermanagement.dto.UserDTO): [Field error in object 'userDTO' on field 'username': rejected value [null]; codes [NotBlank.userDTO.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [userDTO.username,username]; arguments []; default message [username]]; default message [Username is required]] ]
+2026-02-14 13:34:27 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: rahul@test.com
+2026-02-14 13:34:27 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 13:34:27 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 13:34:27 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    insert 
+    into
+        users
+        (age, created_at, email, name, password, updated_at, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-02-14 13:34:28 | WARN  | reqId= | user= | org.hibernate.orm.jdbc.error | HHH000247: ErrorCode: 1048, SQLState: 23000
+2026-02-14 13:34:28 | WARN  | reqId= | user= | org.hibernate.orm.jdbc.error | Column 'password' cannot be null
+2026-02-14 13:34:28 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.dao.DataIntegrityViolationException: could not execute statement [Column 'password' cannot be null] [insert into users (age,created_at,email,name,password,updated_at,username) values (?,?,?,?,?,?,?)]; SQL [insert into users (age,created_at,email,name,password,updated_at,username) values (?,?,?,?,?,?,?)]; constraint [password]]
+2026-02-14 13:37:44 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 13:37:44 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 13:37:44 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:37:44 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 13:37:44 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.
+2026-02-14 13:37:51 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Starting SpringDataJpaApplication using Java 21.0.8 with PID 6176 (E:\office\logger_implementation\target\classes started by ashut in E:\office\logger_implementation)
+2026-02-14 13:37:51 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | No active profile set, falling back to 1 default profile: "default"
+2026-02-14 13:37:51 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-14 13:37:51 | INFO  | reqId= | user= | o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor | For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-14 13:37:51 | INFO  | reqId= | user= | o.h.validator.internal.util.Version | HV000001: Hibernate Validator 9.0.1.Final
+2026-02-14 13:37:52 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-14 13:37:52 | INFO  | reqId= | user= | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 67 ms. Found 1 JPA repository interface.
+2026-02-14 13:37:53 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat initialized with port 8888 (http)
+2026-02-14 13:37:53 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8888"]
+2026-02-14 13:37:53 | INFO  | reqId= | user= | o.a.catalina.core.StandardService | Starting service [Tomcat]
+2026-02-14 13:37:53 | INFO  | reqId= | user= | o.a.catalina.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-14 13:37:53 | INFO  | reqId= | user= | o.apache.jasper.servlet.TldScanner | At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-02-14 13:37:53 | INFO  | reqId= | user= | o.s.b.w.c.s.WebApplicationContextInitializer | Root WebApplicationContext: initialization completed in 2106 ms
+2026-02-14 13:37:53 | INFO  | reqId= | user= | org.hibernate.orm.jpa | HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-14 13:37:53 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-14 13:37:54 | INFO  | reqId= | user= | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-14 13:37:54 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Starting...
+2026-02-14 13:37:54 | INFO  | reqId= | user= | com.zaxxer.hikari.pool.HikariPool | HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@668d5354
+2026-02-14 13:37:54 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Start completed.
+2026-02-14 13:37:54 | INFO  | reqId= | user= | o.hibernate.orm.connections.pooling | HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/userdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: userdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-14 13:37:55 | INFO  | reqId= | user= | org.hibernate.orm.core | HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-14 13:37:55 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 13:37:56 | INFO  | reqId= | user= | o.s.d.j.r.q.QueryEnhancerFactories | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-14 13:37:56 | WARN  | reqId= | user= | o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-14 13:37:56 | INFO  | reqId= | user= | o.s.b.w.a.WelcomePageHandlerMapping | Adding welcome page: class path resource [static/index.html]
+2026-02-14 13:37:56 | INFO  | reqId= | user= | o.a.coyote.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8888"]
+2026-02-14 13:37:56 | INFO  | reqId= | user= | o.s.boot.tomcat.TomcatWebServer | Tomcat started on port 8888 (http) with context path '/'
+2026-02-14 13:37:56 | INFO  | reqId= | user= | c.e.c.u.SpringDataJpaApplication | Started SpringDataJpaApplication in 6.788 seconds (process running for 7.859)
+2026-02-14 13:38:05 | INFO  | reqId= | user= | o.a.c.c.C.[Tomcat].[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-14 13:38:05 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-02-14 13:38:05 | INFO  | reqId= | user= | o.s.web.servlet.DispatcherServlet | Completed initialization in 4 ms
+2026-02-14 13:38:06 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: rahul@test.com
+2026-02-14 13:38:06 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 13:38:06 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 13:38:06 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    insert 
+    into
+        users
+        (age, created_at, email, name, password, updated_at, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-02-14 13:38:06 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | User created successfully with id: 4
+2026-02-14 13:38:25 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: rahul@test.com
+2026-02-14 13:38:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 13:38:25 | ERROR | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | User with email rahul@test.com already exists
+2026-02-14 13:38:25 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [com.example.crud.usermanagement.exception.UserAlreadyExistsException: User with email rahul@test.com already exists]
+2026-02-14 13:39:38 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching user with id: 4
+2026-02-14 13:39:38 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-02-14 13:39:38 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | User found with id: 4
+2026-02-14 13:40:25 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Fetching all users
+2026-02-14 13:40:25 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0
+2026-02-14 13:40:25 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Found 1 users
+2026-02-14 13:41:18 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.http.converter.HttpMessageNotReadableException: Required request body is missing: public org.springframework.http.ResponseEntity<com.example.crud.usermanagement.dto.UserDTO> com.example.crud.usermanagement.controller.UserController.updateUser(java.lang.Long,com.example.crud.usermanagement.dto.UserDTO)]
+2026-02-14 13:42:48 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Updating user with id: 4
+2026-02-14 13:42:48 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id,
+        u1_0.age,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.id=?
+2026-02-14 13:42:48 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | User updated successfully with id: 4
+2026-02-14 13:42:48 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    update
+        users 
+    set
+        age=?,
+        email=?,
+        name=?,
+        password=?,
+        updated_at=?,
+        username=? 
+    where
+        id=?
+2026-02-14 13:45:51 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/users for request '/api/v1/users/'.]
+2026-02-14 13:46:06 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/users for request '/api/v1/users/'.]
+2026-02-14 13:46:23 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/users for request '/api/v1/users/'.]
+2026-02-14 13:46:33 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/users for request '/api/v1/users/'.]
+2026-02-14 13:47:31 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/users for request '/api/v1/users/'.]
+2026-02-14 13:49:25 | WARN  | reqId= | user= | o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver | Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/users for request '/api/v1/users/'.]
+2026-02-14 13:52:00 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | Creating user with email: siddhant@test.com
+2026-02-14 13:52:00 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    limit
+        ?
+2026-02-14 13:52:00 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    limit
+        ?
+2026-02-14 13:52:00 | DEBUG | reqId= | user= | org.hibernate.SQL | 
+    insert 
+    into
+        users
+        (age, created_at, email, name, password, updated_at, username) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-02-14 13:52:00 | INFO  | reqId= | user= | c.e.c.u.service.impl.UserServiceImpl | User created successfully with id: 5
+2026-02-14 14:00:59 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-14 14:00:59 | INFO  | reqId= | user= | o.s.boot.tomcat.GracefulShutdown | Graceful shutdown complete
+2026-02-14 14:00:59 | INFO  | reqId= | user= | o.s.o.j.LocalContainerEntityManagerFactoryBean | Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-14 14:00:59 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown initiated...
+2026-02-14 14:00:59 | INFO  | reqId= | user= | com.zaxxer.hikari.HikariDataSource | HikariPool-1 - Shutdown completed.

@@ -1,70 +1,150 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>User Management</title>
+    <title>Spring Boot CRUD Tester</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input, button { padding: 8px; margin: 5px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        td, th { border: 1px solid #ddd; padding: 8px; }
+        th { background: #333; color: white; }
+    </style>
 </head>
-
 <body>
 
-<h2>User Management System</h2>
+<h2>Spring Boot CRUD Tester</h2>
 
-<h3>Create User</h3>
-Name: <input id="name"><br><br>
-Email: <input id="email"><br><br>
-Password: <input id="password" type="password"><br><br>
+<h3>Create / Update User</h3>
+
+<input type="hidden" id="id">
+
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="username" placeholder="Username">
+<input id="password" placeholder="Password">
+<input id="age" placeholder="Age">
+
+<br>
 
 <button onclick="createUser()">Create</button>
+<button onclick="updateUser()">Update</button>
+<button onclick="resetForm()">Reset</button>
 
-<h3>Users List</h3>
-<table border="1" id="users"></table>
+<hr>
+
+<h3>Get User By ID</h3>
+
+<input id="searchId" placeholder="Enter ID">
+<button onclick="getUser()">Search</button>
+
+<div id="singleUser"></div>
+
+<hr>
+
+<h3>All Users</h3>
+
+<button onclick="loadUsers()">Load Users</button>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th>
+        <th>Username</th><th>Age</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody id="usersTable"></tbody>
+</table>
 
 <script>
-    const API = "http://localhost:8990/users";
 
-    function createUser() {
-        const user = {
-            name: document.getElementById("name").value,
-            email: document.getElementById("email").value,
-            password: document.getElementById("password").value
+    const API = "http://localhost:8990/api/v1/users";
+
+    function getFormData() {
+        return {
+            name: name.value,
+            email: email.value,
+            username: username.value,
+            password: password.value,
+            age: parseInt(age.value)
         };
+    }
 
-        fetch(API, {
+    function resetForm() {
+        document.querySelectorAll("input").forEach(i => i.value = "");
+    }
+
+    async function createUser() {
+        let res = await fetch(API, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(user)
-        })
-        .then(res => res.json())
-        .then(() => {
-            alert("User Created!");
-            loadUsers();
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(getFormData())
+        });
+
+        alert(await res.text());
+        loadUsers();
+    }
+
+    async function updateUser() {
+        let userId = id.value;
+        if(!userId) return alert("Select user first!");
+
+        await fetch(API + "/" + userId, {
+            method: "PUT",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(getFormData())
+        });
+
+        alert("Updated!");
+        loadUsers();
+    }
+
+    async function deleteUser(userId) {
+        await fetch(API + "/" + userId, {method:"DELETE"});
+        loadUsers();
+    }
+
+    async function getUser() {
+        let userId = searchId.value;
+
+        let res = await fetch(API + "/" + userId);
+        let data = await res.json();
+
+        singleUser.innerHTML = JSON.stringify(data, null, 2);
+    }
+
+    async function loadUsers() {
+        let res = await fetch(API);
+        let users = await res.json();
+
+        usersTable.innerHTML = "";
+
+        users.forEach(u => {
+            usersTable.innerHTML += `
+            <tr>
+                <td>${u.id}</td>
+                <td>${u.name}</td>
+                <td>${u.email}</td>
+                <td>${u.username}</td>
+                <td>${u.age}</td>
+                <td>
+                    <button onclick="editUser(${u.id})">Edit</button>
+                    <button onclick="deleteUser(${u.id})">Delete</button>
+                </td>
+            </tr>`;
         });
     }
 
-    function loadUsers() {
-        fetch(API)
-        .then(res => res.json())
-        .then(data => {
-            let table = "<tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr>";
+    async function editUser(userId) {
+        let res = await fetch(API + "/" + userId);
+        let u = await res.json();
 
-            data.forEach(u => {
-                table += `<tr>
-                    <td>${u.id}</td>
-                    <td>${u.name}</td>
-                    <td>${u.email}</td>
-                    <td><button onclick="deleteUser(${u.id})">Delete</button></td>
-                </tr>`;
-            });
-
-            document.getElementById("users").innerHTML = table;
-        });
+        id.value = u.id;
+        name.value = u.name;
+        email.value = u.email;
+        username.value = u.username;
+        age.value = u.age;
     }
 
-    function deleteUser(id) {
-        fetch(API + "/" + id, { method: "DELETE" })
-        .then(() => loadUsers());
-    }
-
-    window.onload = loadUsers;
 </script>
 
 </body>
